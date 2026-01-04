@@ -1,6 +1,7 @@
 import os
 from typing import Dict, Any, Optional, List
-from emergentintegrations.llm.chat import LlmChat, UserMessage
+from google import genai
+from google.genai import types
 from dotenv import load_dotenv
 import json
 import logging
@@ -19,26 +20,34 @@ async def generate_recommendations(
     Use Gemini AI to generate personalized learning recommendations
     """
     try:
-        api_key = os.environ.get('EMERGENT_LLM_KEY')
+        api_key = os.environ.get('GEMINI_API_KEY')
         if not api_key:
-            raise Exception("EMERGENT_LLM_KEY not found in environment")
+            raise Exception("GEMINI_API_KEY not found in environment")
+        
+        # Initialize Gemini client
+        client = genai.Client(api_key=api_key)
         
         prompt = build_analysis_prompt(github_data, manual_skills, resume_data, target_role)
         
-        chat = LlmChat(
-            api_key=api_key,
-            session_id=f"analysis_{os.urandom(8).hex()}",
-            system_message="""You are an expert career advisor and technical mentor for developers and students.
+        system_instruction = """You are an expert career advisor and technical mentor for developers and students.
 Your job is to provide honest, actionable learning recommendations.
 Be encouraging but realistic. Don't sugarcoat - give them the truth about their readiness.
 Provide specific, non-generic project ideas and learning paths.
 Respond ONLY with valid JSON, no markdown or extra text."""
-        ).with_model("gemini", "gemini-3-flash-preview")
         
-        user_message = UserMessage(text=prompt)
-        response = await chat.send_message(user_message)
+        # Generate response using the new API
+        response = client.models.generate_content(
+            model='gemini-2.0-flash-exp',
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=system_instruction,
+                temperature=0.7,
+            )
+        )
         
-        response_text = response.strip()
+        response_text = response.text.strip()
+        
+        # Clean up response
         if response_text.startswith('```json'):
             response_text = response_text[7:]
         if response_text.startswith('```'):

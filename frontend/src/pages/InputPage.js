@@ -96,11 +96,11 @@ const InputPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] text-gray-100">
+    <div className="min-h-screen bg-gradient-to-br from-[#0a0a0f] via-[#1a0a2e] to-[#0a0a0f] text-gray-100">
       {/* Background effects */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 right-20 w-96 h-96 bg-primary/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 left-20 w-96 h-96 bg-secondary/20 rounded-full blur-3xl"></div>
+        <div className="absolute top-20 right-20 w-[500px] h-[500px] bg-primary/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 left-20 w-[500px] h-[500px] bg-secondary/15 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
       </div>
 
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -115,7 +115,7 @@ const InputPage = () => {
             <span className="text-2xl font-heading font-bold">NextStep</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-heading font-bold mb-4">
-            Let's Analyze Your <span className="text-primary">Skills</span>
+            Let's Analyze Your <span className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">Skills</span>
           </h1>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
             Provide your information below. The more you share, the more accurate your recommendations.
@@ -245,7 +245,7 @@ const InputPage = () => {
               onClick={handleAnalyze}
               disabled={loading}
               size="lg"
-              className="w-full bg-primary hover:bg-primary/90 text-white h-14 text-lg glow-button rounded-full"
+              className="w-full bg-gradient-to-r from-primary via-accent to-primary hover:shadow-2xl hover:shadow-primary/50 text-white h-14 text-lg glow-button rounded-full animate-gradient-x"
             >
               {loading ? (
                 <>

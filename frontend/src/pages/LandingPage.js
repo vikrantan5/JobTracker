@@ -8,12 +8,12 @@ const LandingPage = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-[#030712] text-gray-100 overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#0a0a0f] via-[#1a0a2e] to-[#0a0a0f] text-gray-100 overflow-hidden">
       {/* Animated background blobs */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 -right-40 w-96 h-96 bg-primary/20 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 -left-40 w-96 h-96 bg-secondary/20 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-accent/10 rounded-full blur-3xl"></div>
+        <div className="absolute top-20 -right-40 w-[500px] h-[500px] bg-primary/30 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 -left-40 w-[500px] h-[500px] bg-secondary/20 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
+        <div className="absolute top-1/2 left-1/2 w-[400px] h-[400px] bg-accent/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
       </div>
 
       {/* Hero Section */}
@@ -34,7 +34,7 @@ const LandingPage = () => {
               <Button
                 onClick={() => navigate("/analyze")}
                 data-testid="nav-get-started-btn"
-                className="bg-primary hover:bg-primary/90 text-white glow-button"
+                className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-white glow-button shadow-lg shadow-primary/50"
               >
                 Get Started <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
@@ -50,15 +50,17 @@ const LandingPage = () => {
                   transition={{ delay: 0.2 }}
                   className="inline-block"
                 >
-                  <span className="px-4 py-2 bg-primary/10 text-primary border border-primary/20 rounded-full text-sm font-mono">
-                    Stop the confusion. Start learning smart.
+                  <span className="px-4 py-2 bg-gradient-to-r from-primary/20 to-accent/20 text-primary border border-primary/30 rounded-full text-sm font-mono backdrop-blur-sm">
+                    ✨ Stop the confusion. Start learning smart.
                   </span>
                 </motion.div>
 
                 <h1 className="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold leading-tight">
                   What Should I
                   <br />
-                  <span className="text-primary">Learn Next?</span>
+                  <span className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent animate-gradient">
+                    Learn Next?
+                  </span>
                 </h1>
 
                 <p className="text-xl text-gray-300 leading-relaxed">
@@ -71,7 +73,7 @@ const LandingPage = () => {
                     onClick={() => navigate("/analyze")}
                     data-testid="hero-cta-button"
                     size="lg"
-                    className="bg-primary hover:bg-primary/90 text-white h-14 px-8 text-lg glow-button rounded-full"
+                    className="bg-gradient-to-r from-primary via-accent to-primary hover:shadow-2xl hover:shadow-primary/50 text-white h-14 px-8 text-lg glow-button rounded-full transition-all duration-300 animate-gradient-x"
                   >
                     Analyze My Skills <Zap className="ml-2 w-5 h-5" />
                   </Button>
@@ -80,7 +82,7 @@ const LandingPage = () => {
                     size="lg"
                     data-testid="how-it-works-btn"
                     onClick={() => document.getElementById('features').scrollIntoView({ behavior: 'smooth' })}
-                    className="h-14 px-8 text-lg border-primary/20 hover:bg-primary/10 rounded-full"
+                    className="h-14 px-8 text-lg border-2 border-primary/30 hover:bg-primary/10 hover:border-primary/50 rounded-full backdrop-blur-sm"
                   >
                     How It Works
                   </Button>
