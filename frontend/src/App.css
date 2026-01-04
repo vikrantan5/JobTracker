@@ -1,0 +1,41 @@
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.glow-button {
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+  transition: all 0.3s ease;
+}
+
+.glow-button:hover {
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.5);
+  transform: scale(1.05);
+}
+
+.glow-button:active {
+  transform: scale(0.95);
+}
+
+.neon-border {
+  border: 2px dashed rgba(124, 58, 237, 0.5);
+  transition: border-color 0.3s ease;
+}
+
+.neon-border:hover {
+  border-color: rgba(124, 58, 237, 0.8);
+}
+
+.gauge-circle {
+  transition: stroke-dashoffset 1s ease;
+}
